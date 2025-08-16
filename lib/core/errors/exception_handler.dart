@@ -2,7 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:off_side/core/errors/app_exceptions.dart';
 
 class ExceptionHandler {
-  static AppExceptions exceptionHandler(dynamic error) {
+  static ApiExceptions apiExceptionHandler(dynamic error) {
     if (error is DioException) {
       switch (error.type) {
         case DioExceptionType.connectionTimeout:

@@ -1,12 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:off_side/core/constants/api_constants.dart';
+import 'package:off_side/core/constants/app_constants.dart';
 import 'package:off_side/core/utils/functions_utls.dart';
 import 'package:off_side/cubits/matches_cubit.dart';
 import 'package:off_side/data/models/matches/matches_response.dart';
 import 'package:off_side/presentation/widgets/custom_bloc_builder.dart';
-import 'package:off_side/presentation/widgets/finished_match_item.dart';
-import 'package:off_side/presentation/widgets/not_started_match_item.dart';
 
 class TodayMatchesViewBody extends StatefulWidget {
   final bool isSearching;
@@ -21,8 +19,7 @@ class TodayMatchesViewBody extends StatefulWidget {
   State<TodayMatchesViewBody> createState() => _TodayMatchesViewBodyState();
 }
 
-class _TodayMatchesViewBodyState extends State<TodayMatchesViewBody>
-    {
+class _TodayMatchesViewBodyState extends State<TodayMatchesViewBody> {
   late ScrollController scrollController;
   final duration = todayDuration;
 
@@ -48,35 +45,13 @@ class _TodayMatchesViewBodyState extends State<TodayMatchesViewBody>
         itemCount: widget.searchedList.length,
         itemBuilder: (context, index) {
           final match = widget.searchedList[index];
-         final   isStarted = match.fixture!.status!.long != 'Not Started';
+          final matchStatus = match.fixture!.status!.long!;
 
-          return isStarted
-              ? FinishedMatchItem(
-                leagueLogo: match.league!.logo!,
-                leagueName: match.league!.name!,
-                homeLogo: match.teams!.home!.logo!,
-                homeName: match.teams!.home!.name!,
-                awayLogo: match.teams!.away!.logo!,
-                awayName: match.teams!.away!.name!,
-                matchStatus: match.fixture!.status!.long!,
-                homeGoals: match.goals!.home ?? 0,
-                awayGoals: match.goals!.away ?? 0,
-              )
-              : NotStartedMatchItem(
-                leagueLogo: match.league!.logo!,
-                leagueName: match.league!.name!,
-                homeLogo: match.teams!.home!.logo!,
-                homeName: match.teams!.home!.name!,
-                awayLogo: match.teams!.away!.logo!,
-                awayName: match.teams!.away!.name!,
-                matchStatus: match.fixture!.status!.long!,
-                matchDate: match.fixture!.date!,
-              );
+          return FunctionsUtls.itemListBuilder(matchStatus, match);
         },
       );
     }
-
-    return CustomBlocBuilder(scrollController: scrollController);
+    return MatchesBlocBuilder(scrollController: scrollController);
   }
 
   // @override

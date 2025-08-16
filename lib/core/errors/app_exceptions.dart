@@ -1,33 +1,33 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
-abstract class AppExceptions implements Exception {
+abstract class ApiExceptions implements Exception {
   final String message;
-  const AppExceptions({required this.message});
+  const ApiExceptions({required this.message});
 
   @override
   String toString() => message;
 }
 
-class NetworkExceptions extends AppExceptions {
+class NetworkExceptions extends ApiExceptions {
   const NetworkExceptions([String message = 'Newtork Exception'])
     : super(message: message);
 }
 
-class ServerException extends AppExceptions {
+class ServerException extends ApiExceptions {
   const ServerException([String message = 'server exception occured'])
     : super(message: message);
 }
 
-class TimeOuteException extends AppExceptions {
+class TimeOuteException extends ApiExceptions {
   const TimeOuteException([String message = 'request time out'])
     : super(message: message);
 }
 
-class UnauthorizedException extends AppExceptions {
+class UnauthorizedException extends ApiExceptions {
   const UnauthorizedException([String message = 'Unauthorized'])
     : super(message: message);
 }
 
-class UnexpectedException extends AppExceptions {
+class UnexpectedException extends ApiExceptions {
   const UnexpectedException([String message = "Unexpected error occurred"])
-      : super(message: message);
+    : super(message: message);
 }
